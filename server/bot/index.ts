@@ -85,15 +85,21 @@ export async function startBot() {
     } catch (error) {
       console.error('Error handling interaction:', error);
       
-      const errorResponse = { 
-        content: 'There was an error executing this command!', 
-        ephemeral: true 
-      };
+      if (interaction.isRepliable()) {
+        const errorResponse = { 
+          content: 'There was an error executing this command!', 
+          ephemeral: true 
+        };
 
-      if (interaction.replied || interaction.deferred) {
-        await interaction.followUp(errorResponse);
-      } else {
-        await interaction.reply(errorResponse);
+        try {
+          if (interaction.replied || interaction.deferred) {
+            await interaction.followUp(errorResponse);
+          } else {
+            await interaction.reply(errorResponse);
+          }
+        } catch (e) {
+          console.error('Failed to send error response:', e);
+        }
       }
     }
   });
