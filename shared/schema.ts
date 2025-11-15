@@ -24,6 +24,7 @@ export const vaultAccountSchema = z.object({
   passwordHash: z.string(),
   balance: z.number().default(0),
   createdAt: z.string(),
+  needsPasswordSetup: z.boolean().default(false),
 });
 
 export const createVaultAccountSchema = z.object({

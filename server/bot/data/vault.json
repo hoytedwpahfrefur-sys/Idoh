@@ -1,3 +1,12 @@
 {
-  "accounts": []
+  "accounts": [
+    {
+      "discordUserId": "1339916654636826644",
+      "accountId": "gjmXSZFH69",
+      "passwordHash": "$2b$12$BajVD6UpgYjB9V7z3Pt7ZuC.KkivGQfFAOwvaxPvEyNBCJf/6pFee",
+      "balance": 67,
+      "createdAt": "2025-11-15T14:52:27.001Z",
+      "needsPasswordSetup": false
+    }
+  ]
 }
