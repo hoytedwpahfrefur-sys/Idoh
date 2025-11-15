@@ -65,9 +65,14 @@ class VaultService {
     await this.writeLock;
   }
 
-  async createAccount(discordUserId: string, password: string): Promise<{ accountId: string; account: VaultAccount }> {
+  async createAccount(discordUserId: string, password: string): Promise<{ accountId: string; account: VaultAccount; wasPasswordSetup: boolean }> {
     const existing = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
+    
     if (existing) {
+      if (existing.needsPasswordSetup) {
+        const updatedAccount = await this.setPassword(discordUserId, password);
+        return { accountId: updatedAccount.accountId, account: updatedAccount, wasPasswordSetup: true };
+      }
       throw new Error('You already have an account! Use /checkmoney to access it.');
     }
 
@@ -80,12 +85,13 @@ class VaultService {
       passwordHash,
       balance: 0,
       createdAt: new Date().toISOString(),
+      needsPasswordSetup: false,
     };
 
     this.data.accounts.push(account);
     await this.save();
 
-    return { accountId, account };
+    return { accountId, account, wasPasswordSetup: false };
   }
 
   async getAccountByDiscordId(discordUserId: string): Promise<VaultAccount | undefined> {
@@ -106,10 +112,52 @@ class VaultService {
     return isValid ? account : null;
   }
 
-  async adjustBalance(discordUserId: string, amount: number): Promise<VaultAccount> {
+  async createAdminAccount(discordUserId: string): Promise<VaultAccount> {
+    const existing = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
+    if (existing) {
+      return existing;
+    }
+
+    const accountId = nanoid(10);
+    const passwordHash = await bcrypt.hash(nanoid(16), 12);
+
+    const account: VaultAccount = {
+      discordUserId,
+      accountId,
+      passwordHash,
+      balance: 0,
+      createdAt: new Date().toISOString(),
+      needsPasswordSetup: true,
+    };
+
+    this.data.accounts.push(account);
+    await this.save();
+    return account;
+  }
+
+  async setPassword(discordUserId: string, password: string): Promise<VaultAccount> {
     const account = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
     if (!account) {
       throw new Error('Account not found');
+    }
+
+    account.passwordHash = await bcrypt.hash(password, 12);
+    account.needsPasswordSetup = false;
+    await this.save();
+    return account;
+  }
+
+  async adjustBalance(discordUserId: string, amount: number, autoCreate: boolean = false): Promise<{ account: VaultAccount; wasAutoCreated: boolean }> {
+    let account = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
+    let wasAutoCreated = false;
+    
+    if (!account) {
+      if (autoCreate && amount > 0) {
+        account = await this.createAdminAccount(discordUserId);
+        wasAutoCreated = true;
+      } else {
+        throw new Error('Account not found. User needs to create an account first using /createaccount');
+      }
     }
 
     account.balance += amount;
@@ -120,13 +168,18 @@ class VaultService {
     }
 
     await this.save();
-    return account;
+    return { account, wasAutoCreated };
   }
 
-  async setBalance(discordUserId: string, amount: number): Promise<VaultAccount> {
-    const account = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
+  async setBalance(discordUserId: string, amount: number, autoCreate: boolean = false): Promise<VaultAccount> {
+    let account = this.data.accounts.find(acc => acc.discordUserId === discordUserId);
+    
     if (!account) {
-      throw new Error('Account not found');
+      if (autoCreate) {
+        account = await this.createAdminAccount(discordUserId);
+      } else {
+        throw new Error('Account not found. User needs to create an account first using /createaccount');
+      }
     }
 
     if (amount < 0) {

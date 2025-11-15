@@ -79,12 +79,15 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
     if (subcommand === 'add') {
       const amount = interaction.options.getInteger('amount', true);
-      const account = await vaultService.adjustBalance(discordUserId, amount);
+      const { account, wasAutoCreated } = await vaultService.adjustBalance(discordUserId, amount, true);
 
       const embed = new EmbedBuilder()
         .setColor(0x00FF00)
         .setTitle('✅ Money Added')
-        .setDescription(`Successfully added ${amount} RBX to ${targetUser.tag}'s vault`)
+        .setDescription(
+          `Successfully added ${amount} RBX to ${targetUser.tag}'s vault` +
+          (wasAutoCreated ? '\n\n⚠️ **Account auto-created!** Tell the user to:\n1. Run `/createaccount` to set their password\n2. Save their Account ID: `' + account.accountId + '`' : '')
+        )
         .addFields(
           { name: '💰 New Balance', value: `${account.balance} RBX`, inline: true },
           { name: '🆔 Account ID', value: `\`${account.accountId}\``, inline: true }
@@ -95,7 +98,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
     } 
     else if (subcommand === 'remove') {
       const amount = interaction.options.getInteger('amount', true);
-      const account = await vaultService.adjustBalance(discordUserId, -amount);
+      const { account } = await vaultService.adjustBalance(discordUserId, -amount, false);
 
       const embed = new EmbedBuilder()
         .setColor(0xFFA500)
@@ -111,12 +114,16 @@ export async function execute(interaction: ChatInputCommandInteraction) {
     }
     else if (subcommand === 'set') {
       const amount = interaction.options.getInteger('amount', true);
-      const account = await vaultService.setBalance(discordUserId, amount);
+      const existingAccount = await vaultService.getAccountByDiscordId(discordUserId);
+      const account = await vaultService.setBalance(discordUserId, amount, true);
 
       const embed = new EmbedBuilder()
         .setColor(0x00A8FF)
         .setTitle('✅ Balance Set')
-        .setDescription(`Successfully set ${targetUser.tag}'s vault balance`)
+        .setDescription(
+          `Successfully set ${targetUser.tag}'s vault balance` +
+          (!existingAccount ? '\n\n⚠️ **Account auto-created!** Tell the user to:\n1. Run `/createaccount` to set their password\n2. Save their Account ID: `' + account.accountId + '`' : '')
+        )
         .addFields(
           { name: '💰 New Balance', value: `${account.balance} RBX`, inline: true },
           { name: '🆔 Account ID', value: `\`${account.accountId}\``, inline: true }

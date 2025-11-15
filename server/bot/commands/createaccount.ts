@@ -18,15 +18,19 @@ export async function execute(interaction: ChatInputCommandInteraction) {
     const password = interaction.options.getString('password', true);
     const discordUserId = interaction.user.id;
 
-    const { accountId, account } = await vaultService.createAccount(discordUserId, password);
+    const { accountId, account, wasPasswordSetup } = await vaultService.createAccount(discordUserId, password);
 
     const embed = new EmbedBuilder()
       .setColor(0x00FF00)
-      .setTitle('✅ Account Created Successfully!')
-      .setDescription('Your vault account has been created. **Keep your credentials safe!**')
+      .setTitle(wasPasswordSetup ? '✅ Password Set Successfully!' : '✅ Account Created Successfully!')
+      .setDescription(
+        wasPasswordSetup
+          ? 'Your password has been set for your admin-created account. **Keep your credentials safe!**'
+          : 'Your vault account has been created. **Keep your credentials safe!**'
+      )
       .addFields(
         { name: '🆔 Account ID', value: `\`${accountId}\``, inline: false },
-        { name: '💰 Starting Balance', value: `${account.balance} RBX`, inline: true },
+        { name: '💰 Current Balance', value: `${account.balance} RBX`, inline: true },
         { name: '📅 Created', value: new Date(account.createdAt).toLocaleString(), inline: true }
       )
       .setFooter({ text: 'Use /checkmoney to view your balance' })
