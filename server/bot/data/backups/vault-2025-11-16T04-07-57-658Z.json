@@ -1,0 +1,36 @@
+{
+  "accounts": [
+    {
+      "discordUserId": "1339916654636826644",
+      "accountId": "gjmXSZFH69",
+      "passwordHash": "$2b$12$BajVD6UpgYjB9V7z3Pt7ZuC.KkivGQfFAOwvaxPvEyNBCJf/6pFee",
+      "balance": 67,
+      "createdAt": "2025-11-15T14:52:27.001Z",
+      "needsPasswordSetup": false
+    },
+    {
+      "discordUserId": "835906387703496725",
+      "accountId": "MLZ1Uq4xDa",
+      "passwordHash": "$2b$12$lO.90QPquo6MZ4iH2YSEie1r5RvjBmJVv9gsDMAy2oLZI4.n8/p0W",
+      "balance": 0,
+      "createdAt": "2025-11-15T15:06:10.221Z",
+      "needsPasswordSetup": false
+    },
+    {
+      "discordUserId": "1351229874597134419",
+      "accountId": "LAIpwKHKva",
+      "passwordHash": "$2b$12$Pm57.LleakKNmMM/upmJaeyC4pN8TpkXhu.MBpYYUByky9Fhsaxci",
+      "balance": 0,
+      "createdAt": "2025-11-15T15:06:41.000Z",
+      "needsPasswordSetup": false
+    },
+    {
+      "discordUserId": "1420696484424319078",
+      "accountId": "Nv9DyYlV5R",
+      "passwordHash": "$2b$12$NIHl2Af0uB0f7D1Pb94eJe1qxiKrRMIkXBC.DxV2X8wfjEEAvfXmG",
+      "balance": 0,
+      "createdAt": "2025-11-15T15:06:47.944Z",
+      "needsPasswordSetup": false
+    }
+  ]
+}

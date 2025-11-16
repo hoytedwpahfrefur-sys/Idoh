@@ -1,0 +1,20 @@
+{
+  "accounts": [
+    {
+      "discordUserId": "1339916654636826644",
+      "accountId": "gjmXSZFH69",
+      "passwordHash": "$2b$12$BajVD6UpgYjB9V7z3Pt7ZuC.KkivGQfFAOwvaxPvEyNBCJf/6pFee",
+      "balance": 67,
+      "createdAt": "2025-11-15T14:52:27.001Z",
+      "needsPasswordSetup": false
+    },
+    {
+      "discordUserId": "835906387703496725",
+      "accountId": "MLZ1Uq4xDa",
+      "passwordHash": "$2b$12$lO.90QPquo6MZ4iH2YSEie1r5RvjBmJVv9gsDMAy2oLZI4.n8/p0W",
+      "balance": 0,
+      "createdAt": "2025-11-15T15:06:10.221Z",
+      "needsPasswordSetup": false
+    }
+  ]
+}
