@@ -26,7 +26,7 @@ commands.set(vaultCommand.data.name, vaultCommand as Command);
 
 export async function startBot() {
   const token = process.env.MTQzOTI2NDA3NDI2NDM0NjgxNg.G3Y09k.7X_2R8tjFpOdDDO8ElhnNp1oLnGVeG0Shmqwas;
-  const clientId = process.env.DISCORD_CLIENT_ID;
+  const clientId = process.env.1439264074264346816;
 
   if (!token || !clientId) {
     console.error('❌ Missing DISCORD_TOKEN or DISCORD_CLIENT_ID environment variables');
